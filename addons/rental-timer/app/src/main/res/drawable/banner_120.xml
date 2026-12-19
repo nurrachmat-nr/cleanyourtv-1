@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 120 minutes: the full dial plus an outer ring, for a second lap round the hour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#1A0A12" android:pathData="M0,0h320v180h-320z" />
+    <path android:strokeColor="#FF4D8D" android:strokeWidth="5" android:fillColor="#00000000"
+        android:pathData="M160,90m-60,0a60,60 0,1 1 120,0a60,60 0,1 1 -120,0" />
+    <path android:fillColor="#FF4D8D" android:pathData="M160,90m-46,0a46,46 0,1 1 92,0a46,46 0,1 1 -92,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M160,90m-5,0a5,5 0,1 1 10,0a5,5 0,1 1 -10,0" />
+</vector>

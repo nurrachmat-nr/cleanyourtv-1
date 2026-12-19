@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rental Timer</string>
+
+    <!-- Tile names. Each is its own launcher entry, so each shows as its own tile. -->
+    <string name="tile_30">30 Minutes</string>
+    <string name="tile_60">60 Minutes</string>
+    <string name="tile_120">120 Minutes</string>
+    <string name="tile_custom">Custom</string>
+    <string name="tile_settings">Timer Settings</string>
+
+    <string name="started">Session started</string>
+    <string name="started_replaced">Session replaced</string>
+    <!-- 1: the length, 2: the clock time it ends -->
+    <string name="started_detail">%1$s · ends at %2$s</string>
+    <string name="no_service">Standby is not armed: switch the Rental Timer accessibility service on.</string>
+    <string name="switch_input">Switch to input</string>
+    <string name="input_failed">%1$s could not be opened</string>
+    <string name="close">Close</string>
+
+    <string name="custom_title">Custom length</string>
+    <string name="custom_hint">◀ ▶ change · OK start</string>
+    <string name="state_off">No session running.</string>
+    <!-- 1: time left, 2: the clock time it ends -->
+    <string name="state_on">%1$s left · ends at %2$s</string>
+    <string name="cancel_row">Cancel the session</string>
+
+    <string name="warning_title">The TV is turning off</string>
+    <string name="warning_seconds">in %1$d seconds</string>
+    <string name="warning_more">%1$d more minutes</string>
+    <string name="warning_now">Turn off now</string>
+    <string name="countdown_seconds">%1$d s</string>
+
+    <!-- PIN -->
+    <string name="pin_hint">0-9 type · ▲▼ digit · ◀▶ move · OK</string>
+    <string name="pin_wrong">Wrong PIN</string>
+    <string name="pin_to_start">PIN to start</string>
+    <string name="pin_to_extend">PIN to add time</string>
+    <string name="pin_to_cancel">PIN to cancel</string>
+    <string name="pin_current">Current PIN</string>
+    <string name="pin_new">New PIN</string>
+    <string name="pin_on">On</string>
+    <string name="pin_off">Off</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Timer settings</string>
+    <string name="settings_hint">◀ ▶ change · OK</string>
+    <string name="set_pin">PIN</string>
+    <string name="clear_pin">Turn the PIN off</string>
+    <string name="accent">Accent colour</string>
+    <string name="corner">Corner</string>
+    <string name="size">Size</string>
+    <string name="opacity">Opacity</string>
+    <string name="countdown">Countdown on screen</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="corner_tr">Top right</string>
+    <string name="corner_tl">Top left</string>
+    <string name="corner_br">Bottom right</string>
+    <string name="corner_bl">Bottom left</string>
+    <string name="colour_pink">Pink</string>
+    <string name="colour_purple">Purple</string>
+    <string name="colour_blue">Blue</string>
+    <string name="colour_green">Green</string>
+    <string name="colour_amber">Amber</string>
+    <string name="colour_white">White</string>
+
+    <string name="span_m">%1$d min</string>
+    <string name="span_h">%1$d h</string>
+    <string name="span_hm">%1$d h %2$d min</string>
+
+    <string name="service_label">Rental Timer</string>
+    <string name="service_description">Only puts the TV in standby when a rental session ends. It does not read the screen.</string>
+
+    <style name="Overlay" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <!-- No dimming: these cards appear over a game in progress. -->
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

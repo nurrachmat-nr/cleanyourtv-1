@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 12+: the session ends on the minute; without it the alarm may come a few minutes late. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Android 10 and later only let an app open its warning from the background when it may draw over
+         other apps. The install script grants it; on Android 9 it is not needed. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Re-arms a running session's alarms after a restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- No INTERNET: nothing this app knows leaves the TV. The rental client forwards the session
+         broadcast itself if it wants to. -->
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/banner_custom"
+        android:icon="@drawable/banner_custom"
+        android:label="@string/app_name">
+
+        <!-- Four launcher entries, so the launcher shows four separate tiles: it keeps one tile per
+             package and label (AppAdapter), and loads each activity's own banner. No module card is
+             declared on purpose - a card stands in for every other tile of its package, which would
+             collapse these four into one. -->
+        <activity
+            android:name=".Start30Activity"
+            android:label="@string/tile_30"
+            android:banner="@drawable/banner_30"
+            android:icon="@drawable/banner_30"
+            android:taskAffinity=""
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Start60Activity"
+            android:label="@string/tile_60"
+            android:banner="@drawable/banner_60"
+            android:icon="@drawable/banner_60"
+            android:taskAffinity=""
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Start120Activity"
+            android:label="@string/tile_120"
+            android:banner="@drawable/banner_120"
+            android:icon="@drawable/banner_120"
+            android:taskAffinity=""
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The length picker, which is also where a running session is shown and cancelled. -->
+        <activity
+            android:name=".CustomActivity"
+            android:label="@string/tile_custom"
+            android:banner="@drawable/banner_custom"
+            android:icon="@drawable/banner_custom"
+            android:taskAffinity=""
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+
+        <!-- The operator's screen: PIN, accent colour, corner, size and opacity. Its own tile. -->
+        <activity
+            android:name=".SettingsActivity"
+            android:label="@string/tile_settings"
+            android:banner="@drawable/banner_settings"
+            android:icon="@drawable/banner_settings"
+            android:taskAffinity=""
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The small countdown drawn over whatever is playing. Not a foreground service: it holds an
+             overlay window and a text update, and stops itself when the session ends. -->
+        <service android:name=".CountdownService" android:exported="false" />
+
+        <!-- The last minute: a countdown over whatever is playing. -->
+        <activity
+            android:name=".WarningActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:theme="@style/Overlay" />
+
+        <receiver android:name=".BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Exported only to callers holding WRITE_SECURE_SETTINGS (the adb shell), for the TEST action. -->
+        <receiver
+            android:name=".AlarmReceiver"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS" />
+
+        <!-- Its only job is the "lock screen" global action, which on Android 9 and later puts the TV to
+             standby: an ordinary app has no other way to. It asks for no events and cannot read the screen. -->
+        <service
+            android:name=".SleepService"
+            android:exported="true"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/sleep_service" />
+        </service>
+    </application>
+</manifest>
